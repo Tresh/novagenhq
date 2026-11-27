@@ -4,7 +4,8 @@
  */
 
 export const LOGO = "/images/novagen-mark.jpeg";
-export const HERO_IMAGE = "/assets/aistudio/20261121_155730_afc63022.jpg";
+export const HERO_IMAGE = "/images/hero-community.webp";
+export const OG_IMAGE = "/images/og-image.jpg";
 export const CHALLENGE_ART = "/images/challenge-task-03-04.png";
 
 const GATHERING_01 = "/images/community-gathering-01.jpg";
@@ -19,7 +20,7 @@ export const SITE = {
   tagline: "The Next Generation Starts Here.",
   claim: "A youth-led tech community for learning, building, and growing together across Africa.",
   description:
-    "Nova Gen is an African tech community where beginners, developers, designers, and creators connect, learn, and build real projects together.",
+    "Nova Gen is an African tech community where developers, designers, analysts, founders, and creators connect, collaborate, and build real projects together.",
   tallyUrl: "https://tally.so/r/xVJBLr",
   xUrl: "https://x.com/NovaGenHQ",
   xHandle: "@NovaGenHQ",
@@ -38,7 +39,6 @@ export const NAV = [
 ] as const;
 
 export const DISCIPLINES = [
-  "Beginners",
   "Developers",
   "UI/UX Designers",
   "Product Thinkers",
@@ -46,19 +46,20 @@ export const DISCIPLINES = [
   "AI/ML Builders",
   "No-Code Creators",
   "Founders",
+  "Students",
   "Creatives",
 ] as const;
 
 export const METRICS = [
   {
-    value: "Beginners Welcome",
-    label: "Start Where You Are",
-    detail: "Newcomers and active builders learn side by side.",
+    value: "All Stages",
+    label: "Builders & Learners",
+    detail: "Emerging talent and seasoned builders grow side by side.",
   },
   {
     value: "Peer Reviews",
-    label: "Friendly Feedback",
-    detail: "Share early drafts and get honest pointers.",
+    label: "Honest Feedback",
+    detail: "Share work in progress and get constructive pointers.",
   },
   {
     value: "Every 2 Weeks",
@@ -75,15 +76,15 @@ export const METRICS = [
 export const PILLARS = [
   {
     title: "Mentorship & Guidance",
-    body: "Ask questions openly and learn from peers, moderators, and community leads.",
+    body: "Ask open questions and trade insights with peers, moderators, and community leads.",
   },
   {
     title: "Bi-Weekly Build Sprints",
-    body: "A focused brief every two weeks helps beginners and builders stay consistent.",
+    body: "A focused brief every two weeks keeps members shipping and sharpening their craft.",
   },
   {
     title: "Project Reviews",
-    body: "Share rough progress at any level and get constructive feedback to improve.",
+    body: "Share progress at any stage and get thoughtful feedback before you launch.",
   },
   {
     title: "Meetups & Campus Days",
@@ -93,7 +94,7 @@ export const PILLARS = [
 
 export const PHILOSOPHY = {
   quote: "We provide the structure. The members create the activity.",
-  note: "Nova Gen welcomes beginners, learners, and experienced builders across Africa. Everyone has something to offer, and everyone has something to learn.",
+  note: "Nova Gen connects learners, builders, and experienced talent across Africa. Everyone has something to offer, and everyone has something to learn.",
 } as const;
 
 export const HOW_IT_WORKS = [
@@ -110,7 +111,7 @@ export const HOW_IT_WORKS = [
   {
     index: "03",
     title: "Ask & Learn",
-    body: "Get unstuck with beginner help.",
+    body: "Get unstuck with peer support.",
   },
   {
     index: "04",
@@ -128,7 +129,7 @@ export const PRINCIPLES = [
   {
     index: "01",
     title: "Growth Together",
-    body: "Skills develop faster when beginners and experienced builders learn in the open.",
+    body: "Skills develop faster when emerging and experienced builders learn in the open.",
   },
   {
     index: "02",
@@ -138,37 +139,37 @@ export const PRINCIPLES = [
   {
     index: "03",
     title: "Shared Opportunities",
-    body: "Internships, entry-level roles, events, and collaborations circulate openly.",
+    body: "Internships, roles, contracts, events, and collaborations circulate openly.",
   },
 ] as const;
 
 export const ECOSYSTEM = [
   {
     title: "General Chat",
-    body: "Introductions, beginner questions, and daily tech conversations.",
+    body: "Introductions, open questions, and daily tech conversations.",
   },
   {
     title: "Jobs & Leads",
-    body: "Internships, entry-level roles, freelance gigs, and grants shared by members.",
+    body: "Internships, roles, freelance gigs, and grants shared by members.",
   },
   {
     title: "Events & Resources",
-    body: "Starter guides, workshops, talks, and community events.",
+    body: "Guides, workshops, talks, and community events.",
   },
   {
     title: "Project Reviews",
-    body: "Post early work for supportive peer feedback before launching.",
+    body: "Post work in progress for constructive peer feedback before launching.",
   },
   {
     title: "Community Support",
-    body: "Ask questions at any level, share wins, and find collaborators.",
+    body: "Ask questions at any stage, share wins, and find collaborators.",
   },
 ] as const;
 
 export const CHANNELS = [
   {
     name: "General Chat",
-    body: "Introductions, beginner questions, and everyday tech conversations.",
+    body: "Introductions, open questions, and everyday tech conversations.",
   },
   {
     name: "Jobs & Leads",
@@ -298,6 +299,21 @@ export const TEAM = [
   },
 ] as const;
 
+export type ChallengeStatus = "Open" | "Completed";
+
+export interface ChallengeEntry {
+  code: string;
+  status: ChallengeStatus;
+  title: string;
+  deadline: string;
+  brief: string;
+  task: string;
+  deliverables: readonly string[];
+  image: string;
+  resultsUrl?: string;
+  resultsLabel?: string;
+}
+
 export const CHALLENGE = {
   code: "Task 03-04",
   title: "Farm to Future: The Scenario",
@@ -305,7 +321,7 @@ export const CHALLENGE = {
   cadence: "Every two weeks",
   heroTitle: "Learn. Build. Share. Repeat.",
   heroBody:
-    "A bi-weekly challenge that helps beginners and builders practice consistently, get friendly feedback, and finish real projects.",
+    "A bi-weekly challenge that helps builders and creators practice consistently, trade peer feedback, and ship real work.",
   steps: [
     {
       day: "Monday",
@@ -336,7 +352,7 @@ export const CHALLENGE = {
   entries: [
     {
       code: "Task 03-04",
-      status: "Past challenge",
+      status: "Completed",
       title: "Farm to Future: The Scenario",
       deadline: "Saturday 14th Nov 2026",
       brief:
@@ -348,10 +364,13 @@ export const CHALLENGE = {
         "How it works and who benefits from it",
       ],
       image: CHALLENGE_ART,
+      resultsUrl: SITE.xUrl,
+      resultsLabel: "View Results on X",
     },
-  ],
+  ] satisfies readonly ChallengeEntry[],
   archiveTitle: "Challenge archive",
-  archiveIntro: "Review past challenge briefs, deliverables, and scenario breakdowns.",
+  archiveIntro:
+    "Review active and completed challenge briefs, deliverables, and X spotlight results.",
   emptyTitle: "No challenges listed yet",
   emptyBody:
     "When a challenge is ready, it will be added here. The challenge runs every two weeks.",
@@ -360,6 +379,8 @@ export const CHALLENGE = {
     task: "Your task",
     deliverables: "What to show",
     submission: "Open membership form",
+    results: "View Results on X",
+    completedNote: "Challenge completed. Check the results and member spotlight on X.",
     close: "Close brief",
   },
 } as const;
@@ -374,7 +395,7 @@ export const EVENTS = {
     {
       index: "02",
       title: "Virtual Workshops & X Spaces",
-      body: "Online sessions, beginner clinics, and career talks accessible from anywhere.",
+      body: "Online sessions, practical clinics, and career talks accessible from anywhere.",
     },
   ],
 } as const;
@@ -418,12 +439,12 @@ export const PARTNERSHIPS = {
 
 export const HOME_FAQS = [
   {
-    q: "Can beginners or newbies with no prior experience join?",
-    a: "Yes. Beginners and people just starting out in tech are welcome. You do not need finished projects or expert skills to join, ask questions, and contribute.",
+    q: "Can beginners or people with no prior experience join?",
+    a: "Yes. Beginners and people starting out in tech are welcome alongside experienced builders. You do not need finished projects or expert skills to join, ask questions, and contribute.",
   },
   {
     q: "Who else is inside Nova Gen?",
-    a: "Students, newcomers, developers, UI/UX designers, product thinkers, data analysts, AI/ML builders, no-code creators, founders, and creatives.",
+    a: "Developers, UI/UX designers, product thinkers, data analysts, AI/ML builders, no-code creators, founders, students, and creatives at every stage.",
   },
   {
     q: "How does the Bi-Weekly Challenge work?",
@@ -445,7 +466,7 @@ export const HOME_FAQS = [
 
 export const JOIN = {
   headline: "Start Learning and Building With Peers.",
-  body: "Whether you are brand new to tech or already shipping projects, fill out the community membership form and tell us what you want to explore.",
+  body: "Whether you are just starting out or already shipping projects, fill out the community membership form and tell us what you are building next.",
   formUrl: SITE.tallyUrl,
   steps: [
     {

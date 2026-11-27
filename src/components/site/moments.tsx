@@ -14,8 +14,8 @@ export function MomentGallery({ className }: { className?: string }) {
             alt={item.alt}
             referrerPolicy="no-referrer"
             className="h-52 w-full object-cover sm:h-56"
-            loading="eager"
-            decoding="sync"
+            loading="lazy"
+            decoding="async"
           />
         </figure>
       ))}

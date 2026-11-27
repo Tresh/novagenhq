@@ -11,7 +11,7 @@ export function JoinPage() {
         <a
           href={JOIN.formUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Open Membership Form
@@ -31,7 +31,7 @@ export function JoinPage() {
           <SectionHeading
             eyebrow="Joining Process"
             title="Three Simple Steps Into the Community"
-            intro="The community membership form takes a few minutes. Beginners and builders are welcome."
+            intro="The community membership form takes a few minutes for learners and experienced builders alike."
           />
           <ol className="mt-10 grid gap-6 lg:grid-cols-3">
             {JOIN.steps.map((step, i) => (
@@ -62,7 +62,7 @@ export function JoinPage() {
               <a
                 href={JOIN.formUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Fill Out Membership Form
@@ -93,7 +93,7 @@ export function JoinPage() {
           <SectionHeading
             eyebrow="Community Values"
             title="Built for Curious Learners and Builders"
-            intro="Beginners, students, developers, designers, data analysts, AI/ML builders, and creatives."
+            intro="Developers, designers, product thinkers, data analysts, AI/ML builders, students, and creatives."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map((item) => (
@@ -134,7 +134,7 @@ export function JoinPage() {
               <a
                 href={SITE.tallyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Open Membership Form

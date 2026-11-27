@@ -51,8 +51,8 @@ export function PrivacyPage() {
                   <a
                     href={SITE.websiteUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="text-[#098A36] underline-offset-4 hover:underline"
+                    rel="noopener noreferrer"
+                    className="break-all text-[#098A36] underline-offset-4 hover:underline"
                   >
                     {SITE.websiteUrl}
                   </a>
@@ -456,8 +456,8 @@ export function PrivacyPage() {
                   <a
                     href={SITE.websiteUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="text-[#098A36] underline-offset-4 hover:underline"
+                    rel="noopener noreferrer"
+                    className="break-all text-[#098A36] underline-offset-4 hover:underline"
                   >
                     {SITE.websiteUrl}
                   </a>
@@ -466,7 +466,7 @@ export function PrivacyPage() {
                   Email:{" "}
                   <a
                     href={`mailto:${SITE.email}`}
-                    className="text-[#098A36] underline-offset-4 hover:underline"
+                    className="break-all text-[#098A36] underline-offset-4 hover:underline"
                   >
                     {SITE.email}
                   </a>
@@ -476,8 +476,8 @@ export function PrivacyPage() {
                   <a
                     href={SITE.xUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="text-[#098A36] underline-offset-4 hover:underline"
+                    rel="noopener noreferrer"
+                    className="break-all text-[#098A36] underline-offset-4 hover:underline"
                   >
                     https://x.com/novagenhq
                   </a>

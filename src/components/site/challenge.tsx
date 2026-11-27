@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PageHero, SectionHeading } from "@/components/site/site-layout";
 import { CHALLENGE, SITE } from "@/content/nova-gen";
@@ -10,13 +10,24 @@ type ChallengeEntry = (typeof CHALLENGE.entries)[number];
 export function ChallengePage() {
   const [selectedEntry, setSelectedEntry] = useState<ChallengeEntry | null>(null);
 
+  useEffect(() => {
+    if (!selectedEntry) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedEntry(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedEntry]);
+
   return (
     <>
       <PageHero eyebrow="Bi-Weekly Challenge" title={CHALLENGE.heroTitle} body={CHALLENGE.heroBody}>
         <a
           href={SITE.tallyUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Join to Participate
@@ -77,18 +88,28 @@ export function ChallengePage() {
                           alt={`${entry.code}: ${entry.title} poster`}
                           referrerPolicy="no-referrer"
                           className="h-56 w-full object-cover sm:h-full"
-                          loading="eager"
-                          decoding="sync"
+                          loading="lazy"
+                          decoding="async"
                         />
                       </div>
                       <div className="flex flex-1 flex-col justify-between p-6">
                         <div>
-                          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.1em] text-[#098A36] uppercase">
-                            <span>{entry.status}</span>
-                            <span aria-hidden="true">|</span>
-                            <span className="tabular-nums">{entry.code}</span>
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase">
+                            <span
+                              className={
+                                entry.status === "Completed"
+                                  ? "rounded border border-line bg-surface px-2 py-0.5 text-dim"
+                                  : "rounded border border-primary/40 bg-accent px-2 py-0.5 text-[#098A36]"
+                              }
+                            >
+                              {entry.status}
+                            </span>
+                            <span aria-hidden="true" className="text-dim">
+                              |
+                            </span>
+                            <span className="text-[#098A36] tabular-nums">{entry.code}</span>
                           </div>
-                          <h3 className="mt-2 font-display text-2xl font-bold text-foreground">
+                          <h3 className="mt-2.5 font-display text-2xl font-bold text-foreground">
                             {entry.title}
                           </h3>
                           <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-dim">
@@ -98,7 +119,8 @@ export function ChallengePage() {
 
                         <div className="mt-5 pt-4">
                           <p className="text-xs font-medium text-dim tabular-nums">
-                            Deadline: {entry.deadline}
+                            {entry.status === "Completed" ? "Concluded:" : "Deadline:"}{" "}
+                            {entry.deadline}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-2.5">
                             <button
@@ -109,15 +131,27 @@ export function ChallengePage() {
                               View Full Brief
                               <ArrowRight className="h-3.5 w-3.5" />
                             </button>
-                            <a
-                              href={SITE.tallyUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary"
-                            >
-                              Join Community
-                              <ArrowUpRight className="h-3.5 w-3.5" />
-                            </a>
+                            {entry.status === "Completed" && entry.resultsUrl ? (
+                              <a
+                                href={entry.resultsUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary hover:text-[#098A36]"
+                              >
+                                {entry.resultsLabel ?? CHALLENGE.detailLabels.results}
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            ) : (
+                              <a
+                                href={SITE.tallyUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line bg-surface px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary"
+                              >
+                                Join Community
+                                <ArrowUpRight className="h-3.5 w-3.5" />
+                              </a>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -149,7 +183,7 @@ export function ChallengePage() {
               <a
                 href={SITE.tallyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Open Membership Form
@@ -181,12 +215,23 @@ export function ChallengePage() {
           >
             <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
               <div>
-                <p className="text-xs font-semibold tracking-[0.1em] text-[#098A36] uppercase tabular-nums">
-                  {selectedEntry.code} · {selectedEntry.deadline}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.1em] uppercase tabular-nums">
+                  <span
+                    className={
+                      selectedEntry.status === "Completed"
+                        ? "rounded border border-line bg-background px-2 py-0.5 text-dim"
+                        : "rounded border border-primary/40 bg-accent px-2 py-0.5 text-[#098A36]"
+                    }
+                  >
+                    {selectedEntry.status}
+                  </span>
+                  <span className="text-[#098A36]">
+                    {selectedEntry.code} · {selectedEntry.deadline}
+                  </span>
+                </div>
                 <h2
                   id="challenge-modal-title"
-                  className="mt-1 font-display text-2xl font-bold text-foreground sm:text-3xl"
+                  className="mt-2 font-display text-2xl font-bold text-foreground sm:text-3xl"
                 >
                   {selectedEntry.title}
                 </h2>
@@ -233,16 +278,34 @@ export function ChallengePage() {
                   </ul>
                 </div>
 
+                {selectedEntry.status === "Completed" ? (
+                  <p className="rounded-lg border border-line bg-background px-3.5 py-2.5 text-xs leading-relaxed text-dim">
+                    {CHALLENGE.detailLabels.completedNote}
+                  </p>
+                ) : null}
+
                 <div className="flex flex-wrap gap-3 border-t border-line pt-4">
-                  <a
-                    href={SITE.tallyUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
-                  >
-                    {CHALLENGE.detailLabels.submission}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
+                  {selectedEntry.status === "Completed" && selectedEntry.resultsUrl ? (
+                    <a
+                      href={selectedEntry.resultsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
+                    >
+                      {selectedEntry.resultsLabel ?? CHALLENGE.detailLabels.results}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <a
+                      href={SITE.tallyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-fit items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
+                    >
+                      {CHALLENGE.detailLabels.submission}
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                   <button
                     type="button"
                     onClick={() => setSelectedEntry(null)}

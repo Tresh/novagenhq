@@ -12,6 +12,8 @@
   },
   "images": {
     "logo": "/images/novagen-mark.jpeg",
+    "hero": "/images/hero-community.webp",
+    "og": "/images/og-image.jpg",
     "community": [
       {
         "src": "/images/community-event-04.jpg",

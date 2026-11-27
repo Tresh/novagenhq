@@ -23,3 +23,18 @@ export function getConfirmedTeamSummary(): string[] {
 export function getChallengeEntryByCode(code: string) {
   return CHALLENGE.entries.find((entry) => entry.code === code) ?? null;
 }
+
+const ALLOWED_URL_PROTOCOLS = new Set(["https:", "http:", "mailto:"]);
+
+export function sanitizeExternalUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return "#";
+  if (trimmed.startsWith("/")) return trimmed;
+
+  try {
+    const parsed = new URL(trimmed);
+    return ALLOWED_URL_PROTOCOLS.has(parsed.protocol) ? parsed.toString() : "#";
+  } catch {
+    return "#";
+  }
+}

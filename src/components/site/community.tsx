@@ -8,7 +8,7 @@ const PARTICIPATION_HABITS = [
   {
     index: "01",
     title: "Share early & ask questions",
-    body: "Post rough drafts or beginner questions openly so peers can help.",
+    body: "Post work in progress or open questions so peers can weigh in.",
   },
   {
     index: "02",
@@ -28,12 +28,12 @@ export function CommunityPage() {
       <PageHero
         eyebrow="Our Community"
         title="Focused Groups for Learning and Building."
-        body="Nova Gen is organized into clear community groups so beginners and builders can ask questions, find opportunities, and share work without clutter."
+        body="Nova Gen is organized into clear community groups so members can ask questions, share work, and find opportunities without clutter."
       >
         <a
           href={SITE.tallyUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Apply to Join
@@ -53,7 +53,7 @@ export function CommunityPage() {
           <SectionHeading
             eyebrow="Inside the Community"
             title="Where Conversations Happen"
-            intro="Newbies and experienced builders share the same groups, each focused on a practical topic."
+            intro="Rising talent and experienced builders share the same groups, each focused on a practical topic."
           />
           <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {CHANNELS.map((channel) => (
@@ -117,14 +117,14 @@ export function CommunityPage() {
               Fill out the community membership form to get started
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
-              Tell us what you want to learn or explore. Beginners are welcome, and our team reviews
-              every submission directly.
+              Tell us what you build, what you are exploring next, and how you want to grow. Our
+              team reviews every submission directly.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href={SITE.tallyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Open Membership Form

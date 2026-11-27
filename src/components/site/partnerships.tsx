@@ -15,7 +15,7 @@ export function PartnershipsPage() {
         <a
           href={SITE.xUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Partner With Nova Gen
@@ -116,8 +116,8 @@ export function PartnershipsPage() {
                   alt={item.alt}
                   referrerPolicy="no-referrer"
                   className="h-48 w-full object-cover sm:h-52"
-                  loading="eager"
-                  decoding="sync"
+                  loading="lazy"
+                  decoding="async"
                 />
               </figure>
             ))}
@@ -138,7 +138,7 @@ export function PartnershipsPage() {
               <a
                 href={SITE.xUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Message {SITE.xHandle} on X

@@ -11,12 +11,12 @@ export function EventsPage() {
       <PageHero
         eyebrow="Events & Sessions"
         title="Conversations That Move Us Forward."
-        body="Workshops, X Spaces, and in-person meetups where newcomers and experienced builders learn and connect."
+        body="Workshops, X Spaces, and in-person meetups where builders, designers, and learners connect."
       >
         <a
           href={SITE.tallyUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Join to Attend Sessions
@@ -107,8 +107,7 @@ export function EventsPage() {
               Want to run a workshop or meetup with Nova Gen?
             </h2>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80">
-              Partner with us to host beginner-friendly clinics, design reviews, or campus
-              gatherings.
+              Partner with us to host practical clinics, design reviews, or campus gatherings.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -121,7 +120,7 @@ export function EventsPage() {
               <a
                 href={SITE.xUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/10"
               >
                 Message {SITE.xHandle}

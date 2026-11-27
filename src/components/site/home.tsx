@@ -29,45 +29,44 @@ function Hero() {
           referrerPolicy="no-referrer"
           className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
           loading="eager"
-          decoding="sync"
+          decoding="async"
+          fetchPriority="high"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-[#05140B]/95 via-[#05140B]/70 to-[#05140B]/35"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-end px-5 pt-28 pb-14 sm:min-h-[600px] sm:pb-20">
+        <div className="relative z-10 mx-auto flex min-h-[480px] max-w-6xl flex-col justify-end px-5 pt-24 pb-14 sm:min-h-[580px] sm:pt-28 sm:pb-20">
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {SITE.tagline}
           </p>
 
-          <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="editorial-display max-w-3xl text-3xl text-white sm:text-4xl lg:text-[3.15rem]">
-              Building the Next Generation of <span className="text-primary">Tech Talent.</span>
-            </h1>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-3">
-              <Link
-                to="/join"
-                className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
-              >
-                Join the Community
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                to="/initiatives/bi-weekly-challenge"
-                className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
-                Explore Challenges
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
+          <h1 className="editorial-display mt-4 max-w-3xl text-3xl text-white sm:text-4xl lg:text-[3.15rem]">
+            Building the Next Generation of <span className="text-primary">Tech Talent.</span>
+          </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Learn, build, and grow in tech alongside peers across Africa. Beginners and builders
-            welcome.
+            Connect with developers, designers, and creators across Africa to learn, build, and
+            grow together.
           </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              to="/join"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
+            >
+              Join the Community
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/initiatives/bi-weekly-challenge"
+              className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/25 bg-white/10 px-5 py-3 text-sm font-medium text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              Explore Challenges
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -127,8 +126,8 @@ function EditorialStory() {
             <div className="order-2 md:order-1">
               <h3 className="text-xl font-semibold text-foreground">Built Around People</h3>
               <p className="mt-2 text-sm leading-relaxed text-dim">
-                Complete beginners sit alongside experienced builders. Everyone has something to
-                offer, and everyone has something to learn.
+                Emerging builders collaborate alongside experienced engineers and designers. Everyone
+                has something to offer, and everyone has something to learn.
               </p>
             </div>
             <div className="order-1 overflow-hidden rounded-xl border border-line bg-forest md:order-2">
@@ -137,8 +136,8 @@ function EditorialStory() {
                 alt={MOMENTS[2]?.alt ?? "Nova Gen members at a community gathering"}
                 referrerPolicy="no-referrer"
                 className="aspect-[4/3] w-full object-cover"
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </article>
@@ -150,8 +149,8 @@ function EditorialStory() {
                 alt={MOMENTS[0]?.alt ?? "Nova Gen builders at a community expo"}
                 referrerPolicy="no-referrer"
                 className="aspect-[4/3] w-full object-cover"
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div>
@@ -177,8 +176,8 @@ function EditorialStory() {
                 alt={MOMENTS[3]?.alt ?? "Nova Gen members sharing flyers between sessions"}
                 referrerPolicy="no-referrer"
                 className="aspect-[4/3] w-full object-cover"
-                loading="eager"
-                decoding="sync"
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </article>
@@ -262,8 +261,8 @@ function ChallengeAndPillarsBand() {
               alt={MOMENTS[1]?.alt ?? "Nova Gen members together at a campus tech event"}
               referrerPolicy="no-referrer"
               className="h-56 w-full object-cover sm:h-64"
-              loading="eager"
-              decoding="sync"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -290,7 +289,7 @@ function InsideNovaGen() {
             <SectionHeading
               eyebrow="Inside Nova Gen"
               title="Everything You Need to Move Forward."
-              intro="Clear spaces so beginners and active builders can ask questions, build together, and grow."
+              intro="Focused spaces where members ask questions, trade feedback, and build together."
             />
 
             <div className="mt-7 grid gap-3 sm:grid-cols-2">
@@ -389,7 +388,7 @@ function FaqSection() {
             Frequently Asked Questions
           </h2>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-dim">
-            Quick answers for beginners, builders, and potential partners.
+            Quick answers for prospective members, active builders, and potential partners.
           </p>
         </div>
 
@@ -444,7 +443,7 @@ function FinalCall() {
               <a
                 href={SITE.tallyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
               >
                 Open Membership Form

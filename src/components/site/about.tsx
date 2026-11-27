@@ -13,7 +13,7 @@ const STORY = [
   {
     index: "02",
     title: "Gen",
-    body: "Generation. Students, beginners, developers, designers, and creators growing together across Africa.",
+    body: "Generation. Students, developers, designers, founders, and rising talent growing together across Africa.",
   },
 ];
 
@@ -34,12 +34,12 @@ export function AboutPage() {
       <PageHero
         eyebrow="About Nova Gen"
         title="More Than a Community. A Place to Grow."
-        body="Nova Gen brings together beginners, learners, and active builders at every stage. Everyone has something to offer, and everyone has something to learn."
+        body="Nova Gen connects emerging talent and experienced builders across Africa. Everyone has something to offer, and everyone has something to learn."
       >
         <a
           href={SITE.tallyUrl}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:brightness-95"
         >
           Join Nova Gen
@@ -116,6 +116,8 @@ export function AboutPage() {
                       src={member.image}
                       alt={member.name}
                       referrerPolicy="no-referrer"
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-[center_18%]"
                     />
                   ) : (

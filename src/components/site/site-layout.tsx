@@ -1,16 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { HERO_IMAGE, LOGO, NAV, SITE } from "@/content/nova-gen";
 import { cn } from "@/lib/utils";
 
 function BuilderCursor() {
-  const [pos, setPos] = useState<{ x: number; y: number; visible: boolean }>({
-    x: -100,
-    y: -100,
-    visible: false,
-  });
+  const cursorRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
@@ -19,14 +16,31 @@ function BuilderCursor() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!finePointer.matches || reducedMotion.matches) return;
 
+    let isVisible = false;
+    let isActive = false;
+
     const handleMove = (e: MouseEvent) => {
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      }
+      if (!isVisible) {
+        isVisible = true;
+        setVisible(true);
+      }
       const target = e.target as HTMLElement | null;
       const interactive = Boolean(target?.closest("a, button, [role='button'], summary"));
-      setActive(interactive);
-      setPos({ x: e.clientX, y: e.clientY, visible: true });
+      if (interactive !== isActive) {
+        isActive = interactive;
+        setActive(interactive);
+      }
     };
 
-    const handleLeave = () => setPos((prev) => ({ ...prev, visible: false }));
+    const handleLeave = () => {
+      if (isVisible) {
+        isVisible = false;
+        setVisible(false);
+      }
+    };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);
@@ -37,15 +51,17 @@ function BuilderCursor() {
     };
   }, []);
 
-  if (!pos.visible) return null;
-
   return (
     <div
+      ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[100] hidden lg:block"
+      className={cn(
+        "pointer-events-none fixed top-0 left-0 z-[100] hidden transition-opacity duration-150 lg:block",
+        visible ? "opacity-100" : "opacity-0",
+      )}
       style={{
-        transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
-        transition: "transform 90ms cubic-bezier(0.16, 1, 0.3, 1)",
+        transform: "translate3d(-100px, -100px, 0)",
+        transition: "transform 90ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease",
       }}
     >
       <div
@@ -70,6 +86,8 @@ export function Wordmark({ className }: { className?: string }) {
       <img
         src={LOGO}
         alt="Nova Gen logo"
+        width={36}
+        height={36}
         referrerPolicy="no-referrer"
         className="h-9 w-9 shrink-0 rounded-lg border border-line object-cover"
       />
@@ -83,13 +101,31 @@ export function Wordmark({ className }: { className?: string }) {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-line bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5">
           <Wordmark />
 
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
             {NAV.map((item) => (
               <Link
                 key={item.to}
@@ -114,7 +150,7 @@ export function SiteHeader() {
               onClick={() => setOpen(true)}
               aria-expanded={open}
               aria-label="Open menu"
-              className="inline-flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-[#098A36] md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-[#098A36] lg:hidden"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -124,7 +160,7 @@ export function SiteHeader() {
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 md:hidden"
+          className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -236,7 +272,7 @@ export function SiteFooter() {
               <a
                 href={SITE.xUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-dim transition-colors hover:text-foreground"
               >
                 X: {SITE.xHandle}
@@ -247,7 +283,7 @@ export function SiteFooter() {
               <a
                 href={SITE.tallyUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-dim transition-colors hover:text-foreground"
               >
                 Community Membership Form
@@ -331,7 +367,8 @@ export function PageHero({
         referrerPolicy="no-referrer"
         className="absolute inset-0 h-full w-full object-cover object-[center_22%]"
         loading="eager"
-        decoding="sync"
+        decoding="async"
+        fetchPriority="high"
       />
       <div
         aria-hidden="true"
