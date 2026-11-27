@@ -116,7 +116,7 @@ export function AboutPage() {
                       src={member.image}
                       alt={member.name}
                       referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-[center_18%]"
                     />
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center bg-[#0B331E] text-center">

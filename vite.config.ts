@@ -19,9 +19,7 @@ export default defineConfig({
     },
   },
   hmrGate: false,
-  nitro: {
-    preset: "node-server",
-  },
+  nitro: process.env.VERCEL ? { preset: "vercel" } : undefined,
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

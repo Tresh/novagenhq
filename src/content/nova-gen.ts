@@ -261,7 +261,7 @@ export const TEAM = [
     role: "Founder & Community Lead",
     badge: "Founder / Lead",
     initials: "TS",
-    image: null as string | null,
+    image: "/images/team/tomiwa.webp",
     body: "Founded Nova Gen and guides community direction and culture.",
   },
   {
@@ -269,7 +269,7 @@ export const TEAM = [
     role: "Second Community Lead",
     badge: "Co-Founder",
     initials: "AB",
-    image: null as string | null,
+    image: "/images/team/angel.webp",
     body: "Co-leads community programs, initiatives, and member growth.",
   },
   {
@@ -277,7 +277,7 @@ export const TEAM = [
     role: "Community Manager",
     badge: "Community Manager",
     initials: "AO",
-    image: null as string | null,
+    image: "/images/team/laycon.webp",
     body: "Runs day-to-day operations, member onboarding, and engagement.",
   },
   {
@@ -285,7 +285,7 @@ export const TEAM = [
     role: "Community Moderator",
     badge: "Moderator",
     initials: "VS",
-    image: null as string | null,
+    image: "/images/team/valian.webp",
     body: "Supports peer reviews and helps new members settle in.",
   },
   {
@@ -293,7 +293,7 @@ export const TEAM = [
     role: "Community Moderator",
     badge: "Moderator",
     initials: "SE",
-    image: null as string | null,
+    image: "/images/team/esther.webp",
     body: "Guides group conversations, project feedback, and event planning.",
   },
 ] as const;
